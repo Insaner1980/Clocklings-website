@@ -33,7 +33,6 @@
     "noteDefault": "Google Play näyttää lopullisen hinnan omassa valuutassasi."
   },
   "hero": {
-    "pill": "Tulossa pian Androidille",
     "title": "Kellon oppiminen on kivempaa kaverin kanssa",
     "lead": "Clocklings tekee viisarikellosta leikkisän seikkailun. Lapsi oppii askel kerrallaan, harjoittelee kellon lukemista ja asettamista, kerää tähtiä ja pukee oman kaverinsa.",
     "tryCta": "Kokeile minitehtäviä",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Lisää löydettävää",
-    "title": "Monta tapaa leikkiä",
+    "title": "Monta tapaa oppia",
     "explore": {
       "title": "Tutki",
       "text": "Pyörittele viisareita vapaasti ja kuule, mitä kello on."
@@ -145,10 +144,10 @@
     "point2": "Tähdet eivät kulu, joten palkinnot pysyvät auki",
     "point3": "Nimeä kaverisi ja tee siitä omanlaisesi",
     "label": "Esimerkkejä asuista",
-    "alt1": "Nukke, jolla on keijunsiivet ja pilkullinen mekko",
-    "alt2": "Sininen kissa, jolla on kultainen kruunu ja kellopanta",
-    "alt3": "Sininen dinosaurus, jolla on juhlahattu ja ankkauimarengas",
-    "alt4": "Robotti, jolla on kuulokkeet ja supersankarin viitta"
+    "alt1": "Nukke eläinlääkärinä ja sylissä pentu",
+    "alt2": "Kissa etsiväkissana suurennuslasin kanssa",
+    "alt3": "Täplikkäästä munasta kuoriutuva dino",
+    "alt4": "Robotti käkikellona"
   },
   "parents": {
     "eyebrow": "Vanhemmille",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Hinta Yhdysvaltain dollareina. Google Play näyttää lopullisen hinnan omassa valuutassasi.",
     "priceNoteLocal": "Hinta sijaintisi mukaan. Google Play vahvistaa lopullisen hinnan ennen ostoa.",
     "playGet": "Lataa",
-    "playPill": "Nyt Androidilla",
     "companions": {
       "doll": {
         "name": "Nukke",

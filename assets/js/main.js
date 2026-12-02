@@ -28,15 +28,15 @@
 
   // Kuvien mitat ja taustasävyt. Nimet ja esittelytekstit tulevat sivun kielidatasta (i18n/*.json -> js.companions).
   const COMPANIONS = [
-    { id: "doll", w: 382, h: 627, tint: "#FFEAF2" },
-    { id: "cat", w: 469, h: 720, tint: "#FFF0DB" },
-    { id: "dog", w: 490, h: 720, tint: "#FFF6D6" },
-    { id: "robot", w: 452, h: 720, tint: "#DDF6F3" },
-    { id: "dragon", w: 499, h: 720, tint: "#F2ECFF" },
-    { id: "dinosaur", w: 558, h: 720, tint: "#E7F8EA" },
-    { id: "bunny", w: 586, h: 720, tint: "#FFEAF2" },
-    { id: "unicorn", w: 519, h: 720, tint: "#F2ECFF" },
-    { id: "car", w: 713, h: 542, tint: "#E6F3FF" },
+    { id: "doll", w: 373, h: 720, tint: "#FFEAF2" },
+    { id: "cat", w: 484, h: 701, tint: "#FFF0DB" },
+    { id: "dog", w: 503, h: 639, tint: "#FFF6D6" },
+    { id: "robot", w: 467, h: 655, tint: "#DDF6F3" },
+    { id: "dragon", w: 581, h: 690, tint: "#F2ECFF" },
+    { id: "dinosaur", w: 500, h: 654, tint: "#E7F8EA" },
+    { id: "bunny", w: 562, h: 628, tint: "#FFEAF2" },
+    { id: "unicorn", w: 490, h: 720, tint: "#F2ECFF" },
+    { id: "car", w: 636, h: 636, tint: "#E6F3FF" },
   ];
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -427,10 +427,10 @@
   function orb(t, from) {
     const p = mod(t - from, DAY) / 720;
     if (p > 1) return { x: 50, y: 70, o: 0 };
-    // Matala kaari vasemmassa yläkulmassa: kaverin pään yläpuolella, puhekuplan vasemmalla puolella.
+    // Matala kaari oikeassa yläkulmassa kellon yllä; puhekupla on vasemmalla kaverin pään päällä.
     return {
-      x: 9 + p * 34,
-      y: 14 - Math.sin(Math.PI * p) * 7,
+      x: 60 + p * 32,
+      y: 19 - Math.sin(Math.PI * p) * 10,
       o: Math.max(0, Math.min(1, Math.min(p, 1 - p) * 14)),
     };
   }
@@ -1115,7 +1115,6 @@
       a.rel = "noopener";
     });
     $$("[data-play-eyebrow]").forEach((n) => { n.textContent = T.playGet; });
-    $$("[data-soon-pill]").forEach((n) => { n.textContent = T.playPill; });
   }
 
   /** Kielivalikko ja ehdotus siirtyä selaimen kielelle (ei pakotettua uudelleenohjausta). */
@@ -1297,6 +1296,235 @@
     }
   }
 
+  /* ================= Oma tehtäväarkki (opas) ================= */
+  // Sama asettelu kuin tools/worksheets.py:n PDF-arkeissa: lue kello, piirrä viisarit ja vastaukset.
+  // Arkki rakennetaan tulostusnäkymään (.ws-print), ja selain tulostaa sen tai tallentaa PDF:ksi.
+
+  const SHEET_SLOTS = 12;
+
+  /** Arpoo 12 aikaa tasolle 1–5 samoin säännöin kuin valmiit PDF-arkit (taso 5 = tarkat minuutit). */
+  function levelTimes(level) {
+    const shuffle = (list) => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    };
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const hours = shuffle(Array.from({ length: 12 }, (_, i) => i + 1));
+    let times;
+    if (level === 1) times = hours.map((h) => h * 60);
+    else if (level === 2) times = hours.map((h, i) => h * 60 + (i < 8 ? 30 : 0));
+    else if (level === 3) times = hours.map((h, i) => h * 60 + (i < 4 ? 15 : i < 8 ? 45 : i < 10 ? 30 : 0));
+    else {
+      const minutes = level === 4
+        ? [5, 10, 20, 25, 35, 40, 50, 55]
+        : Array.from({ length: 59 }, (_, i) => i + 1).filter((m) => m % 5 !== 0);
+      times = hours.map((h) => h * 60 + pick(minutes));
+    }
+    return shuffle(times).map((t) => t % 720);
+  }
+
+  /** Tulkitsee kirjoitetun ajan: 3:45, 3.45, 3,45, 3 h 45, 345, 15:45 tai pelkkä 3. Palauttaa minuutit 0–719. */
+  function parseSheetTime(text) {
+    const s = text.trim().toLowerCase();
+    if (!s) return null;
+    let m = s.match(/^(\d{1,2})(?:\s*(?:[:.,]|h)\s*(\d{1,2}))?\s*(?:h)?$/);
+    if (!m) {
+      const digits = s.match(/^(\d{1,2})(\d{2})$/);
+      if (!digits) return undefined;
+      m = digits;
+    }
+    const hour = Number(m[1]);
+    const minute = m[2] === undefined ? 0 : Number(m[2]);
+    if (hour > 23 || minute > 59) return undefined;
+    return ((hour % 12) * 60 + minute) % 720;
+  }
+
+  function initSheetMaker() {
+    const form = $("[data-sheet-maker]");
+    if (!form) return;
+    const text = form.dataset;
+    const levels = $("[data-maker-level]", form);
+    const checkedLevel = () => $("input:checked", levels);
+    const slotList = $("[data-maker-slots]", form);
+    const error = $("[data-maker-error]", form);
+    const hint = $("[data-maker-hint]", form);
+    hint.textContent = fill(text.hint, { example: digital(225) });
+
+    function setInvalid(input, invalid) {
+      if (invalid) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", error.id);
+      } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
+    }
+
+    let showRequired = false;
+    const inputs = Array.from({ length: SHEET_SLOTS }, (_, i) => {
+      const li = document.createElement("li");
+      const input = document.createElement("input");
+      Object.assign(input, { type: "text", inputMode: "decimal", autocomplete: "off", spellcheck: false });
+      input.setAttribute("aria-label", fill(text.slot, { n: i + 1 }));
+      input.addEventListener("change", () => {
+        const t = parseSheetTime(input.value);
+        if (t != null) input.value = digital(t);
+        validate();
+      });
+      li.appendChild(input);
+      slotList.appendChild(li);
+      return input;
+    });
+
+    let generatedLevel;
+    const hasCustomTimes = () => inputs.some((input) => input.value !== input.defaultValue);
+    function fillRandom() {
+      generatedLevel = checkedLevel();
+      levelTimes(Number(generatedLevel.value)).forEach((t, i) => {
+        const time = digital(t);
+        inputs[i].defaultValue = time;
+        inputs[i].value = time;
+      });
+      validate();
+    }
+    $("[data-maker-random]", form).addEventListener("click", fillRandom);
+    levels.addEventListener("change", () => {
+      if (!hasCustomTimes()) fillRandom();
+    });
+    $(".maker-pages", form).addEventListener("change", validate);
+    fillRandom();
+
+    function validate() {
+      const times = [];
+      let bad = false;
+      inputs.forEach((input) => {
+        const t = parseSheetTime(input.value);
+        setInvalid(input, t === undefined);
+        if (t === undefined) { bad = true; return; }
+        if (t !== null) times.push(t);
+      });
+      const pages = $$("input[type=checkbox]:checked", form).map((c) => c.value);
+      const message = bad ? text.invalid : showRequired && !times.length ? text.empty : showRequired && !pages.length ? text.noPages : "";
+      if (error.textContent !== message) error.textContent = message;
+      error.hidden = !message;
+      return { times, pages };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      showRequired = true;
+      const { times, pages } = validate();
+      if (!error.hidden) {
+        ($("[aria-invalid]", form) || inputs[0]).focus();
+        return;
+      }
+      showRequired = false;
+      const level = hasCustomTimes() ? text.custom : generatedLevel.nextElementSibling.textContent.trim();
+      buildSheet(text, level, times, pages);
+      window.addEventListener("afterprint", () => $(".ws-print")?.remove(), { once: true });
+      window.print();
+    });
+  }
+
+  function buildSheet(text, level, times, pages) {
+    $(".ws-print")?.remove();
+    const root = document.createElement("div");
+    root.className = "ws-print";
+    const make = (tag, cls, content, parent) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (content) node.textContent = content;
+      if (parent) parent.appendChild(node);
+      return node;
+    };
+    const clockIn = (parent, t) => {
+      const clock = createClock(make("div", "ws-clock", "", parent));
+      clock.svg.setAttribute("aria-hidden", "true");
+      if (t === null) $$(".hand", clock.svg).forEach((h) => h.remove());
+      else clock.setTime(t, { animate: false });
+    };
+    const colon = LANG === "fr" ? " :" : ":";
+    const wordmark = $(".site-header .wordmark");
+    let pageNo = 0;
+
+    function page(title, instruction) {
+      pageNo += 1;
+      const sheet = make("section", "ws-page", "", root);
+      const head = make("header", "ws-head", "", sheet);
+      if (wordmark) {
+        const logo = make("p", "wordmark ws-logo", "", head);
+        $$("span", wordmark).forEach((s) => logo.appendChild(s.cloneNode(true)));
+      }
+      const name = make("p", "ws-name", `${text.name}${colon}`, head);
+      make("span", "ws-name-line", "", name);
+      make("p", "ws-sheet", `${text.sheet}${colon} ${level}`, sheet);
+      make("h2", "ws-title", title, sheet);
+      if (instruction) make("p", "ws-instr", instruction, sheet);
+      const foot = make("footer", "ws-foot", "", sheet);
+      make("span", "", text.footer, foot);
+      make("span", "", String(pageNo), foot);
+      return { sheet, foot };
+    }
+
+    const readTimes = times;
+    // Piirrä-sivulla samat ajat eri järjestyksessä, jottei vastausta voi katsoa edelliseltä sivulta.
+    const half = Math.ceil(times.length / 2);
+    const drawTimes = [...times.slice(half), ...times.slice(0, half)];
+    const words = (t) => capitalize(timeWords(t));
+
+    if (pages.includes("read")) {
+      const { sheet, foot } = page(text.readTitle, text.readInstr);
+      const grid = make("ol", "ws-grid", "", sheet);
+      readTimes.forEach((t) => {
+        const cell = make("li", "", "", grid);
+        clockIn(cell, t);
+        make("span", "ws-answer-line", "", cell);
+      });
+      sheet.insertBefore(grid, foot);
+      // Ensimmäisen sivun alakulmaan sivulla valittu kaveri, kuten valmiissa PDF-arkeissa.
+      const img = $(".guide-hero-companion");
+      if (img) {
+        const pal = make("img", "ws-companion", "", null);
+        Object.assign(pal, { src: img.currentSrc || img.src, alt: "" });
+        foot.insertBefore(pal, foot.lastChild);
+      }
+    }
+    if (pages.includes("draw")) {
+      const { sheet, foot } = page(text.drawTitle, text.drawInstr);
+      const grid = make("ol", "ws-grid ws-grid-draw", "", sheet);
+      drawTimes.forEach((t) => {
+        const cell = make("li", "", "", grid);
+        clockIn(cell, null);
+        make("span", "ws-words", words(t), cell);
+        make("span", "ws-digital", `(${digital(t)})`, cell);
+      });
+      sheet.insertBefore(grid, foot);
+    }
+    if (pages.includes("key")) {
+      const { sheet, foot } = page(text.keyTitle, "");
+      const body = make("div", "ws-key", "", sheet);
+      if (pages.includes("read")) {
+        make("h3", "", `1. ${text.readTitle}`, body);
+        const list = make("ol", "ws-key-list", "", body);
+        readTimes.forEach((t) => make("li", "", `${words(t)} (${digital(t)})`, list));
+      }
+      if (pages.includes("draw")) {
+        make("h3", "", `${pages.includes("read") ? 2 : 1}. ${text.drawTitle}`, body);
+        const grid = make("ol", "ws-key-clocks", "", body);
+        drawTimes.forEach((t, i) => {
+          const cell = make("li", "", "", grid);
+          clockIn(cell, t);
+          make("span", "ws-digital", `${i + 1}. ${digital(t)}`, cell);
+        });
+      }
+      sheet.insertBefore(body, foot);
+    }
+    document.body.appendChild(root);
+  }
+
   function initBursts() {
     document.addEventListener("click", (e) => {
       const target = e.target.closest("[data-burst]");
@@ -1308,6 +1536,7 @@
 
   initHero();
   initMiniClocks();
+  initSheetMaker();
   initJourney();
   initStats();
   initScrollClock();

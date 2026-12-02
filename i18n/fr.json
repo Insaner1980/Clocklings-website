@@ -33,7 +33,6 @@
     "noteDefault": "Google Play affiche le prix final dans votre devise locale."
   },
   "hero": {
-    "pill": "Bientôt sur Android",
     "title": "Lire l’heure, c’est plus amusant avec un ami",
     "lead": "Clocklings transforme l’horloge à aiguilles en aventure ludique. Les enfants apprennent pas à pas, s’entraînent à lire et à régler l’horloge, gagnent des étoiles et habillent leur propre compagnon.",
     "tryCta": "Essayer une mini-leçon",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Encore plus à découvrir",
-    "title": "Plein de façons de jouer",
+    "title": "Plein de façons d’apprendre",
     "explore": {
       "title": "Explorer",
       "text": "Faire tourner les aiguilles librement et entendre l’heure qu’il est."
@@ -145,10 +144,10 @@
     "point2": "Les étoiles ne se dépensent jamais, les récompenses restent débloquées",
     "point3": "Donne un nom à ton compagnon et rends-le unique",
     "label": "Exemples de tenues",
-    "alt1": "Poupée avec des ailes de fée et une robe à pois",
-    "alt2": "Chat bleu avec une couronne dorée et un collier à grelot",
-    "alt3": "Dinosaure bleu avec un chapeau de fête et une bouée canard",
-    "alt4": "Robot avec un casque audio et une cape de super-héros"
+    "alt1": "Poupée vétérinaire avec un chiot",
+    "alt2": "Chaton détective avec une loupe",
+    "alt3": "Dino qui sort de son œuf à pois",
+    "alt4": "Robot transformé en pendule à coucou"
   },
   "parents": {
     "eyebrow": "Pour les parents",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Prix en dollars américains. Google Play affiche le prix final dans votre devise locale.",
     "priceNoteLocal": "Prix selon votre région. Google Play confirme le prix final avant l’achat.",
     "playGet": "Disponible sur",
-    "playPill": "Disponible sur Android",
     "companions": {
       "doll": {
         "name": "Poupée",

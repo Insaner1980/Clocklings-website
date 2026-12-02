@@ -104,6 +104,22 @@
       "drawInstr": "Draw the hands so the clock shows the time.",
       "keyTitle": "Answer key",
       "footer": "Free worksheet from Clocklings, the clock learning app for kids"
+    },
+    "maker": {
+      "title": "Make your own worksheet",
+      "lead": "Choose a level and let the page pick the times, or type your own. You can print the worksheet or save it as a PDF.",
+      "level": "Level",
+      "random": "New random times",
+      "times": "Times on the worksheet",
+      "hint": "For example, 15:45 appears as {example} in the box and on the worksheet. Leave a box empty to skip it.",
+      "slot": "Time {n}",
+      "pages": "Pages",
+      "print": "Print or save as PDF",
+      "printNote": "To get a file, choose Save as PDF in the print window.",
+      "custom": "My own times",
+      "invalid": "Check the highlighted times. Use hours 0 to 23 and minutes 0 to 59.",
+      "empty": "Add at least one time.",
+      "noPages": "Choose at least one page."
     }
   }
 }

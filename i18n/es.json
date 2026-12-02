@@ -33,7 +33,6 @@
     "noteDefault": "Google Play muestra el precio final en tu moneda local."
   },
   "hero": {
-    "pill": "Muy pronto en Android",
     "title": "Aprender la hora es más divertido con un amigo",
     "lead": "Clocklings convierte el reloj de agujas en una aventura divertida. Los niños aprenden paso a paso, practican a leer y a poner la hora, ganan estrellas y visten a su propio compañero.",
     "tryCta": "Prueba una minilección",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Mucho más por descubrir",
-    "title": "Muchas formas de jugar",
+    "title": "Muchas formas de aprender",
     "explore": {
       "title": "Explorar",
       "text": "Gira las agujas libremente y escucha qué hora es."
@@ -145,10 +144,10 @@
     "point2": "Las estrellas nunca se gastan: los premios siguen desbloqueados",
     "point3": "Ponle nombre a tu compañero y hazlo tuyo",
     "label": "Ejemplos de conjuntos",
-    "alt1": "Muñeca con alas de hada y vestido de lunares",
-    "alt2": "Gato azul con corona dorada y collar de cascabel",
-    "alt3": "Dinosaurio azul con gorro de fiesta y flotador de patito",
-    "alt4": "Robot con auriculares y capa de superhéroe"
+    "alt1": "Muñeca veterinaria con un cachorro",
+    "alt2": "Gatito detective con una lupa",
+    "alt3": "Dino saliendo de un huevo con manchas",
+    "alt4": "Robot convertido en reloj de cuco"
   },
   "parents": {
     "eyebrow": "Para familias",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Precio en dólares estadounidenses. Google Play muestra el precio final en tu moneda local.",
     "priceNoteLocal": "Precio según tu ubicación. Google Play confirma el precio final antes de la compra.",
     "playGet": "Disponible en",
-    "playPill": "Ya en Android",
     "companions": {
       "doll": {
         "name": "Muñeca",

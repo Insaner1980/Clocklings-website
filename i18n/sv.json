@@ -33,7 +33,6 @@
     "noteDefault": "Priset visas i amerikanska dollar. Google Play visar slutpriset i din egen valuta."
   },
   "hero": {
-    "pill": "Kommer snart till Android",
     "title": "Det är roligare att lära sig klockan med en kompis",
     "lead": "Clocklings gör den analoga klockan till ett lekfullt äventyr. Barnen lär sig steg för steg, övar på att läsa av och ställa klockan, samlar stjärnor och klär upp sin alldeles egna kompis.",
     "tryCta": "Prova en minilektion",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Mer att upptäcka",
-    "title": "Massor av sätt att leka",
+    "title": "Massor av sätt att lära sig",
     "explore": {
       "title": "Utforska",
       "text": "Snurra fritt på visarna och hör vad klockan är."
@@ -145,10 +144,10 @@
     "point2": "Stjärnorna tar aldrig slut, så belöningarna förblir upplåsta",
     "point3": "Ge din kompis ett namn och gör den helt till din egen",
     "label": "Exempel på kläder",
-    "alt1": "Docka med älvvingar och prickig klänning",
-    "alt2": "Blå katt med guldkrona och bjällerhalsband",
-    "alt3": "Blå dinosaurie med partyhatt och badring formad som en anka",
-    "alt4": "Robot med hörlurar och superhjältemantel"
+    "alt1": "Docka som veterinär med en valp",
+    "alt2": "Katt som kattdetektiv med förstoringsglas",
+    "alt3": "Dino som kläcks ur ett prickigt ägg",
+    "alt4": "Robot förvandlad till ett gökur"
   },
   "parents": {
     "eyebrow": "För föräldrar",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Priset visas i amerikanska dollar. Google Play visar slutpriset i din egen valuta.",
     "priceNoteLocal": "Priset baseras på var du befinner dig. Google Play bekräftar slutpriset innan du köper.",
     "playGet": "Ladda ned på",
-    "playPill": "Nu på Android",
     "companions": {
       "doll": {
         "name": "Docka",

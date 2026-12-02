@@ -104,6 +104,22 @@
       "drawInstr": "Desenhe os ponteiros para o relógio mostrar a hora.",
       "keyTitle": "Gabarito",
       "footer": "Atividade grátis do Clocklings, o app para crianças aprenderem as horas"
+    },
+    "maker": {
+      "title": "Crie sua própria folha",
+      "lead": "Escolha um nível e deixe a página sortear os horários, ou digite os seus. Você pode imprimir a folha ou salvá-la em PDF.",
+      "level": "Nível",
+      "random": "Novos horários aleatórios",
+      "times": "Horários da folha",
+      "hint": "Por exemplo, 15:45 aparece como {example} no campo e na folha de atividades. Caixas vazias são ignoradas.",
+      "slot": "Horário {n}",
+      "pages": "Páginas",
+      "print": "Imprimir ou salvar em PDF",
+      "printNote": "Para ter um arquivo, escolha Salvar como PDF na janela de impressão.",
+      "custom": "Meus horários",
+      "invalid": "Confira os horários destacados. Horas de 0 a 23 e minutos de 0 a 59.",
+      "empty": "Adicione pelo menos um horário.",
+      "noPages": "Escolha pelo menos uma página."
     }
   }
 }
