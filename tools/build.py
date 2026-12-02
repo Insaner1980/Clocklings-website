@@ -125,7 +125,7 @@ def json_ld(page, code, data, url, origin):
             "applicationCategory": "EducationalApplication",
             "inLanguage": [d["meta"]["htmlLang"] for d in ALL.values()],
             "image": image,
-            "offers": {"@type": "Offer", "price": "6.99", "priceCurrency": "USD", "category": "one-time purchase"},
+            "offers": {"@type": "Offer", "price": 0},
         }
         if url:
             app["url"] = url
