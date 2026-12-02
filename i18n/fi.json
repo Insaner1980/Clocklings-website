@@ -307,6 +307,7 @@
         "line": "Kiitää kellotaulun ympäri ja rakastaa vauhdikasta Minuuttihaastetta."
       }
     },
+    "heroTime": "Kello on: {time}",
     "greetings": {
       "morning": "Hyvää huomenta!",
       "day": "Hei!",

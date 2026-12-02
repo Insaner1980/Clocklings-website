@@ -307,6 +307,7 @@
         "line": "File autour du cadran et adore le Défi minute."
       }
     },
+    "heroTime": "Il est : {time}",
     "greetings": {
       "morning": "Bonjour !",
       "day": "Salut !",

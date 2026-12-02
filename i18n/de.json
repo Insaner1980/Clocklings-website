@@ -307,6 +307,7 @@
         "line": "Saust ums Zifferblatt und liebt eine flotte Minuten-Challenge."
       }
     },
+    "heroTime": "Es ist: {time}",
     "greetings": {
       "morning": "Guten Morgen!",
       "day": "Hallo!",

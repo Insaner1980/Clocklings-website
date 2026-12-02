@@ -493,14 +493,14 @@
     function render(time, { animateHop = true } = {}) {
       const whole = Math.round(time);
       const greet = (lost ? T.lostGreeting : greetingFor(whole)) || "";
-      const text = capitalize(timeWords(whole));
+      const text = fill(T.heroTime, { time: timeWords(whole) });
       if (greet + text !== lastKey) {
         lastKey = greet + text;
         greetEl.textContent = greet;
         timeEl.textContent = text;
       }
       svg.setAttribute("aria-valuenow", String(mod(whole, DAY)));
-      svg.setAttribute("aria-valuetext", `${greet} ${timeWords(whole)}`.trim());
+      svg.setAttribute("aria-valuetext", `${greet} ${text}`.trim());
       if (stage) paintSky(stage, time);
       const hour = Math.floor(time / 60);
       if (hour !== lastHour) {
