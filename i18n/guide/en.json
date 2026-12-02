@@ -111,7 +111,7 @@
       "level": "Level",
       "random": "New random times",
       "times": "Times on the worksheet",
-      "hint": "Type times like {example}. Leave a box empty to skip it.",
+      "hint": "For example, 15:45 appears as {example} in the box and on the worksheet. Leave a box empty to skip it.",
       "slot": "Time {n}",
       "pages": "Pages",
       "print": "Print or save as PDF",

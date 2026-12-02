@@ -111,7 +111,7 @@
       "level": "Nível",
       "random": "Novos horários aleatórios",
       "times": "Horários da folha",
-      "hint": "Digite os horários como {example}. Caixas vazias são ignoradas.",
+      "hint": "Por exemplo, 15:45 aparece como {example} no campo e na folha de atividades. Caixas vazias são ignoradas.",
       "slot": "Horário {n}",
       "pages": "Páginas",
       "print": "Imprimir ou salvar em PDF",

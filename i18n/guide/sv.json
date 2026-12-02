@@ -111,7 +111,7 @@
       "level": "Nivå",
       "random": "Slumpa nya tider",
       "times": "Tider på arbetsbladet",
-      "hint": "Skriv tider som {example}. Lämna en ruta tom för att hoppa över den.",
+      "hint": "Till exempel visas 15.45 som {example} i rutan och på arbetsbladet. Lämna en ruta tom för att hoppa över den.",
       "slot": "Tid {n}",
       "pages": "Sidor",
       "print": "Skriv ut eller spara som PDF",

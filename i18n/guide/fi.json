@@ -111,7 +111,7 @@
       "level": "Taso",
       "random": "Arvo uudet ajat",
       "times": "Arkin kellonajat",
-      "hint": "Kirjoita ajat muodossa {example}. Tyhjä ruutu jätetään pois.",
+      "hint": "Esimerkiksi 15.45 näkyy kentässä ja tehtäväarkilla muodossa {example}. Tyhjä ruutu jätetään pois.",
       "slot": "Aika {n}",
       "pages": "Sivut",
       "print": "Tulosta tai tallenna PDF:ksi",

@@ -111,7 +111,7 @@
       "level": "Niveau",
       "random": "Nouvelles heures au hasard",
       "times": "Heures de la fiche",
-      "hint": "Écrivez les heures comme {example}. Une case vide est ignorée.",
+      "hint": "Par exemple, 15 h 45 s’affiche sous la forme {example} dans la case et sur la fiche. Une case vide est ignorée.",
       "slot": "Heure {n}",
       "pages": "Pages",
       "print": "Imprimer ou enregistrer en PDF",

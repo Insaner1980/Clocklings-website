@@ -111,7 +111,7 @@
       "level": "Nivel",
       "random": "Nuevas horas al azar",
       "times": "Horas de la ficha",
-      "hint": "Escribe las horas como {example}. Las casillas vacías no se usan.",
+      "hint": "Por ejemplo, las 15:45 se muestran como {example} en la casilla y en la ficha. Las casillas vacías no se usan.",
       "slot": "Hora {n}",
       "pages": "Páginas",
       "print": "Imprimir o guardar como PDF",

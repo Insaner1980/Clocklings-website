@@ -111,7 +111,7 @@
       "level": "Stufe",
       "random": "Neue Zufallszeiten",
       "times": "Uhrzeiten auf dem Arbeitsblatt",
-      "hint": "Uhrzeiten wie {example} eingeben. Leere Felder werden übersprungen.",
+      "hint": "Zum Beispiel erscheint 15:45 im Eingabefeld und auf dem Arbeitsblatt als {example}. Leere Felder werden übersprungen.",
       "slot": "Uhrzeit {n}",
       "pages": "Seiten",
       "print": "Drucken oder als PDF speichern",
