@@ -621,7 +621,6 @@ a { color: var(--primary); }
   .section { padding: 64px 0; }
   .companions, .section.try, .outfits { margin-inline: 0; border-radius: var(--radius-l); }
   .section-head { margin-bottom: 32px; }
-  .header-cta { padding: 0 16px; white-space: nowrap; }
   .lang-banner-row { gap: 10px; }
   .lang-banner p { font-size: .95rem; }
   .wordmark { font-size: 1.6rem; }
@@ -641,9 +640,6 @@ a { color: var(--primary); }
   .plan { padding: 26px 22px; }
 }
 
-@media (max-width: 480px) {
-  .header-cta { display: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
