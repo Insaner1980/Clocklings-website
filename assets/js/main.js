@@ -1363,6 +1363,7 @@
       }
     }
 
+    let showRequired = false;
     const inputs = Array.from({ length: SHEET_SLOTS }, (_, i) => {
       const li = document.createElement("li");
       const input = document.createElement("input");
@@ -1370,14 +1371,8 @@
       input.setAttribute("aria-label", fill(text.slot, { n: i + 1 }));
       input.addEventListener("change", () => {
         const t = parseSheetTime(input.value);
-        setInvalid(input, t === undefined);
-        if (t === undefined) {
-          error.textContent = text.invalid;
-          error.hidden = false;
-        } else {
-          if (t !== null) input.value = digital(t);
-          if (error.textContent === text.invalid && !$("[aria-invalid]", form)) error.hidden = true;
-        }
+        if (t != null) input.value = digital(t);
+        validate();
       });
       li.appendChild(input);
       slotList.appendChild(li);
@@ -1387,12 +1382,12 @@
     function fillRandom() {
       levelTimes(Number(checkedLevel().value)).forEach((t, i) => {
         inputs[i].value = digital(t);
-        setInvalid(inputs[i], false);
       });
-      error.hidden = true;
+      validate();
     }
     $("[data-maker-random]", form).addEventListener("click", fillRandom);
     levels.addEventListener("change", fillRandom);
+    $(".maker-pages", form).addEventListener("change", validate);
     fillRandom();
 
     // Tasoksi merkitään valittu taso, kunnes käyttäjä muuttaa jotain aikaa itse.
@@ -1401,8 +1396,7 @@
     levels.addEventListener("change", () => { edited = false; });
     $("[data-maker-random]", form).addEventListener("click", () => { edited = false; });
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    function validate() {
       const times = [];
       let bad = false;
       inputs.forEach((input) => {
@@ -1412,13 +1406,21 @@
         if (t !== null) times.push(t);
       });
       const pages = $$("input[type=checkbox]:checked", form).map((c) => c.value);
-      const message = bad ? text.invalid : !times.length ? text.empty : !pages.length ? text.noPages : "";
-      error.textContent = message;
+      const message = bad ? text.invalid : showRequired && !times.length ? text.empty : showRequired && !pages.length ? text.noPages : "";
+      if (error.textContent !== message) error.textContent = message;
       error.hidden = !message;
-      if (message) {
-        (bad ? $("[aria-invalid]", form) : inputs[0]).focus();
+      return { times, pages };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      showRequired = true;
+      const { times, pages } = validate();
+      if (!error.hidden) {
+        ($("[aria-invalid]", form) || inputs[0]).focus();
         return;
       }
+      showRequired = false;
       const level = edited ? text.custom : checkedLevel().nextElementSibling.textContent.trim();
       buildSheet(text, level, times, pages);
       window.addEventListener("afterprint", () => $(".ws-print")?.remove(), { once: true });
