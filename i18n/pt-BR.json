@@ -33,7 +33,6 @@
     "noteDefault": "Preço em dólares americanos. O Google Play mostra o preço final na sua moeda local."
   },
   "hero": {
-    "pill": "Em breve no Android",
     "title": "Aprender as horas é mais divertido com um amigo",
     "lead": "Clocklings transforma o relógio de ponteiros numa aventura divertida. As crianças aprendem passo a passo, praticam ler e ajustar o relógio, ganham estrelas e vestem o seu próprio amigo.",
     "tryCta": "Experimente uma minilição",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Muito mais para descobrir",
-    "title": "Muitos jeitos de brincar",
+    "title": "Muitos jeitos de aprender",
     "explore": {
       "title": "Explorar",
       "text": "Gire os ponteiros à vontade e ouça que horas são."
@@ -145,10 +144,10 @@
     "point2": "As estrelas nunca são gastas, então as recompensas continuam liberadas",
     "point3": "Dê um nome ao seu amigo e deixe ele com a sua cara",
     "label": "Exemplos de roupas",
-    "alt1": "Boneca com asas de fada e vestido de bolinhas",
-    "alt2": "Gato azul com coroa dourada e coleira de guizo",
-    "alt3": "Dinossauro azul com chapéu de festa e boia de patinho",
-    "alt4": "Robô com fones de ouvido e capa de super-herói"
+    "alt1": "Boneca veterinária com um filhote",
+    "alt2": "Gatinho detetive com uma lupa",
+    "alt3": "Dino saindo de um ovo pintado",
+    "alt4": "Robô transformado em relógio cuco"
   },
   "parents": {
     "eyebrow": "Para os pais",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Preço em dólares americanos. O Google Play mostra o preço final na sua moeda local.",
     "priceNoteLocal": "Preço conforme a sua localização. O Google Play confirma o preço final antes da compra.",
     "playGet": "Disponível no",
-    "playPill": "Já no Android",
     "companions": {
       "doll": {
         "name": "Boneca",

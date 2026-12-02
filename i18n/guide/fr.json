@@ -104,6 +104,22 @@
       "drawInstr": "Dessine les aiguilles pour que l’horloge indique l’heure.",
       "keyTitle": "Corrigé",
       "footer": "Fiche gratuite de Clocklings, l’appli pour apprendre l’heure aux enfants"
+    },
+    "maker": {
+      "title": "Créer votre propre fiche",
+      "lead": "Choisissez un niveau et laissez la page tirer les heures au sort, ou saisissez les vôtres. Vous pouvez imprimer la fiche ou l’enregistrer en PDF.",
+      "level": "Niveau",
+      "random": "Nouvelles heures au hasard",
+      "times": "Heures de la fiche",
+      "hint": "Écrivez les heures comme {example}. Une case vide est ignorée.",
+      "slot": "Heure {n}",
+      "pages": "Pages",
+      "print": "Imprimer ou enregistrer en PDF",
+      "printNote": "Pour obtenir un fichier, choisissez Enregistrer au format PDF dans la fenêtre d’impression.",
+      "custom": "Mes propres heures",
+      "invalid": "Vérifiez les heures signalées. Heures de 1 à 12 et minutes de 0 à 59.",
+      "empty": "Ajoutez au moins une heure.",
+      "noPages": "Choisissez au moins une page."
     }
   }
 }

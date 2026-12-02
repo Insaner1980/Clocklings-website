@@ -104,6 +104,22 @@
       "drawInstr": "Rita visarna så att klockan visar tiden.",
       "keyTitle": "Facit",
       "footer": "Gratis övningsblad från Clocklings, appen där barn lär sig klockan"
+    },
+    "maker": {
+      "title": "Gör ett eget arbetsblad",
+      "lead": "Välj en nivå och låt sidan slumpa fram tiderna, eller skriv in egna. Du kan skriva ut arbetsbladet eller spara det som PDF.",
+      "level": "Nivå",
+      "random": "Slumpa nya tider",
+      "times": "Tider på arbetsbladet",
+      "hint": "Skriv tider som {example}. Lämna en ruta tom för att hoppa över den.",
+      "slot": "Tid {n}",
+      "pages": "Sidor",
+      "print": "Skriv ut eller spara som PDF",
+      "printNote": "Vill du ha en fil väljer du Spara som PDF i utskriftsfönstret.",
+      "custom": "Egna tider",
+      "invalid": "Kontrollera de markerade tiderna. Timmar 1–12 och minuter 0–59.",
+      "empty": "Lägg till minst en tid.",
+      "noPages": "Välj minst en sida."
     }
   }
 }

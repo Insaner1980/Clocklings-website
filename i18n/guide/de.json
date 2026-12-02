@@ -104,6 +104,22 @@
       "drawInstr": "Zeichne die Zeiger so ein, dass die Uhr die Uhrzeit zeigt.",
       "keyTitle": "Lösungen",
       "footer": "Kostenloses Arbeitsblatt von Clocklings, der Uhr-lernen-App für Kinder"
+    },
+    "maker": {
+      "title": "Eigenes Arbeitsblatt erstellen",
+      "lead": "Wählen Sie eine Stufe und lassen Sie die Seite die Uhrzeiten auslosen, oder tragen Sie eigene ein. Sie können das Arbeitsblatt drucken oder als PDF speichern.",
+      "level": "Stufe",
+      "random": "Neue Zufallszeiten",
+      "times": "Uhrzeiten auf dem Arbeitsblatt",
+      "hint": "Uhrzeiten wie {example} eingeben. Leere Felder werden übersprungen.",
+      "slot": "Uhrzeit {n}",
+      "pages": "Seiten",
+      "print": "Drucken oder als PDF speichern",
+      "printNote": "Für eine Datei wählen Sie im Druckfenster „Als PDF speichern“.",
+      "custom": "Eigene Uhrzeiten",
+      "invalid": "Bitte prüfen Sie die markierten Uhrzeiten. Stunden 1–12 und Minuten 0–59.",
+      "empty": "Bitte mindestens eine Uhrzeit eingeben.",
+      "noPages": "Bitte mindestens eine Seite wählen."
     }
   }
 }

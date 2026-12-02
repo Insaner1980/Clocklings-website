@@ -33,7 +33,6 @@
     "noteDefault": "Google Play zeigt den endgültigen Preis in Ihrer Landeswährung an."
   },
   "hero": {
-    "pill": "Bald für Android",
     "title": "Mit einem Freund macht Uhrlesen mehr Spaß",
     "lead": "Clocklings macht die analoge Uhr zu einem verspielten Abenteuer. Kinder lernen Schritt für Schritt, üben das Ablesen und Stellen der Uhr, sammeln Sterne und kleiden ihren ganz eigenen Freund ein.",
     "tryCta": "Mini-Lektion ausprobieren",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "Noch mehr zu entdecken",
-    "title": "Viele Arten zu spielen",
+    "title": "Viele Wege zu lernen",
     "explore": {
       "title": "Entdecken",
       "text": "Die Zeiger frei drehen und hören, wie spät es ist."
@@ -145,10 +144,10 @@
     "point2": "Sterne werden nie verbraucht, Belohnungen bleiben freigeschaltet",
     "point3": "Gib deinem Freund einen Namen und mach ihn ganz zu deinem",
     "label": "Outfit-Beispiele",
-    "alt1": "Puppe mit Feenflügeln und gepunktetem Kleid",
-    "alt2": "Blaue Katze mit goldener Krone und Glöckchenhalsband",
-    "alt3": "Blauer Dinosaurier mit Partyhut und Entchen-Schwimmring",
-    "alt4": "Roboter mit Kopfhörern und Superheldenumhang"
+    "alt1": "Puppe als Tierärztin mit Welpen",
+    "alt2": "Katze als Katzendetektiv mit Lupe",
+    "alt3": "Dino, der aus einem gepunkteten Ei schlüpft",
+    "alt4": "Roboter als Kuckucksuhr"
   },
   "parents": {
     "eyebrow": "Für Eltern",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Preis in US-Dollar. Google Play zeigt den endgültigen Preis in Ihrer Landeswährung an.",
     "priceNoteLocal": "Preis abhängig von Ihrem Standort. Google Play bestätigt den endgültigen Preis vor dem Kauf.",
     "playGet": "Jetzt bei",
-    "playPill": "Jetzt für Android",
     "companions": {
       "doll": {
         "name": "Puppe",

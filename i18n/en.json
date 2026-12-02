@@ -33,7 +33,6 @@
     "noteDefault": "Price shown in US dollars. Google Play shows the final price in your local currency."
   },
   "hero": {
-    "pill": "Coming soon to Android",
     "title": "Telling time is more fun with a friend",
     "lead": "Clocklings turns the analog clock into a playful adventure. Kids learn step by step, practise reading and setting the clock, earn stars and dress up their very own companion.",
     "tryCta": "Try a mini lesson",
@@ -111,7 +110,7 @@
   },
   "features": {
     "eyebrow": "More to discover",
-    "title": "Lots of ways to play",
+    "title": "Lots of ways to learn",
     "explore": {
       "title": "Explore",
       "text": "Spin the hands freely and hear what time it shows."
@@ -145,10 +144,10 @@
     "point2": "Stars are never spent, so rewards stay unlocked",
     "point3": "Name your companion and make it truly yours",
     "label": "Outfit examples",
-    "alt1": "Doll with fairy wings and a polka-dot dress",
-    "alt2": "Blue cat wearing a golden crown and a bell collar",
-    "alt3": "Blue dinosaur with a party hat and a duck swim ring",
-    "alt4": "Robot with headphones and a superhero cape"
+    "alt1": "Doll as a vet with a puppy",
+    "alt2": "Cat as a kitten detective with a magnifying glass",
+    "alt3": "Dinosaur hatching from a spotted egg",
+    "alt4": "Robot turned into a cuckoo clock"
   },
   "parents": {
     "eyebrow": "For parents",
@@ -270,7 +269,6 @@
     "priceNoteDefault": "Price shown in US dollars. Google Play shows the final price in your local currency.",
     "priceNoteLocal": "Price based on your location. Google Play confirms the final price before you buy.",
     "playGet": "Get it on",
-    "playPill": "Now on Android",
     "companions": {
       "doll": {
         "name": "Doll",

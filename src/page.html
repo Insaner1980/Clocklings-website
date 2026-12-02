@@ -9,13 +9,10 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-stage data-daypart="day">
+{{> landscape}}
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="pill pill-gold">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
-            <span data-soon-pill>{{hero.pill}}</span>
-          </p>
           <h1>{{hero.title}}</h1>
           <p class="lead">{{hero.lead}}</p>
           <div class="hero-actions">
@@ -56,7 +53,7 @@
 
         <div class="companion-show">
           <div class="companion-stage">
-            <img data-companion-big data-burst src="/assets/img/characters/doll.webp" alt="{{js.companions.doll.name}}" width="382" height="627" loading="lazy">
+            <img data-companion-big data-burst src="/assets/img/characters/doll.webp" alt="{{js.companions.doll.name}}" width="373" height="720" loading="lazy">
           </div>
           <div class="companion-info">
             <h3 data-companion-name>{{js.companions.doll.name}}</h3>
@@ -162,7 +159,7 @@
 
             <div class="trainer-panel">
               <div class="buddy">
-                <img class="buddy-img" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="382" height="627" loading="lazy">
+                <img class="buddy-img" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="373" height="720" loading="lazy">
                 <p class="bubble" data-bubble aria-live="polite">{{try.ready}}</p>
               </div>
 
@@ -180,7 +177,7 @@
 
           <div class="trainer-result" data-result hidden>
             <div class="result-stars" data-result-stars aria-hidden="true"></div>
-            <img class="result-companion" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="382" height="627" loading="lazy">
+            <img class="result-companion" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="373" height="720" loading="lazy">
             <h3 data-result-title></h3>
             <p data-result-text></p>
             <p class="result-more">{{try.more}}</p>
@@ -253,10 +250,10 @@
           </ul>
         </div>
         <div class="outfit-row" role="group" aria-label="{{outfits.label}}">
-          <figure class="outfit-card oc-1"><img src="/assets/img/characters/doll-fairy.webp" alt="{{outfits.alt1}}" width="354" height="626" loading="lazy"></figure>
-          <figure class="outfit-card oc-2"><img src="/assets/img/characters/cat-blue.webp" alt="{{outfits.alt2}}" width="479" height="720" loading="lazy"></figure>
-          <figure class="outfit-card oc-3"><img src="/assets/img/characters/dinosaur-blue.webp" alt="{{outfits.alt3}}" width="493" height="720" loading="lazy"></figure>
-          <figure class="outfit-card oc-4"><img src="/assets/img/characters/robot-hero.webp" alt="{{outfits.alt4}}" width="580" height="720" loading="lazy"></figure>
+          <figure class="outfit-card oc-1"><img src="/assets/img/characters/doll-vet.webp" alt="{{outfits.alt1}}" width="393" height="720" loading="lazy"></figure>
+          <figure class="outfit-card oc-2"><img src="/assets/img/characters/cat-detective.webp" alt="{{outfits.alt2}}" width="496" height="720" loading="lazy"></figure>
+          <figure class="outfit-card oc-3"><img src="/assets/img/characters/dinosaur-egg.webp" alt="{{outfits.alt3}}" width="525" height="720" loading="lazy"></figure>
+          <figure class="outfit-card oc-4"><img src="/assets/img/characters/robot-cuckoo.webp" alt="{{outfits.alt4}}" width="422" height="720" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -355,7 +352,7 @@
         <div class="learn-more-art" aria-hidden="true">
           <span class="sheet sheet-back"></span>
           <span class="sheet sheet-front"><span class="mini-clock" data-mini-clock="270"></span><span class="sheet-lines"></span></span>
-          <img src="/assets/img/characters/bunny.webp" alt="" width="586" height="720" loading="lazy">
+          <img src="/assets/img/characters/bunny.webp" alt="" width="562" height="628" loading="lazy">
         </div>
       </div>
     </section>

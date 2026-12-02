@@ -104,6 +104,22 @@
       "drawInstr": "Piirrä viisarit niin, että kello näyttää annetun ajan.",
       "keyTitle": "Vastaukset",
       "footer": "Maksuton tehtäväarkki Clocklingsilta, lasten kellosovellukselta"
+    },
+    "maker": {
+      "title": "Tee oma tehtäväarkki",
+      "lead": "Valitse taso ja anna sivun arpoa ajat, tai kirjoita omat aikasi. Arkin voi tulostaa tai tallentaa PDF-tiedostoksi.",
+      "level": "Taso",
+      "random": "Arvo uudet ajat",
+      "times": "Arkin kellonajat",
+      "hint": "Kirjoita ajat muodossa {example}. Tyhjä ruutu jätetään pois.",
+      "slot": "Aika {n}",
+      "pages": "Sivut",
+      "print": "Tulosta tai tallenna PDF:ksi",
+      "printNote": "Jos haluat tiedoston, valitse tulostusikkunasta Tallenna PDF-muodossa.",
+      "custom": "Omat ajat",
+      "invalid": "Tarkista korostetut ajat. Tunnit 1–12 ja minuutit 0–59.",
+      "empty": "Lisää vähintään yksi aika.",
+      "noPages": "Valitse vähintään yksi sivu."
     }
   }
 }

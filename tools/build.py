@@ -13,6 +13,7 @@ Mallissa:
 Domain: site.config.json -> "domain". Tyhjänä linkit ovat suhteellisia eikä sitemapia tehdä.
 Kun domain on asetettu, tulee canonical-linkit, täydet hreflang-osoitteet, og:image-osoite ja sitemap.xml.
 """
+import hashlib
 import html
 import json
 import re
@@ -169,6 +170,10 @@ def main():
     langs = list(ALL)
 
     partials = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "src" / "partials").glob("*.html")}
+    # Sisällöstä laskettu versio CSS- ja JS-osoitteisiin: muuttunut tiedosto saa uuden osoitteen,
+    # joten selain ei yhdistä uutta HTML:ää vanhaan välimuistissa olevaan tyylitiedostoon.
+    assets = {name: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+              for name, path in (("css", "assets/css/styles.css"), ("js", "assets/js/main.js"))}
     suggest = {}
     for code in langs:
         meta = ALL[code]["meta"]
@@ -188,6 +193,7 @@ def main():
         for code in langs:
             data = dict(ALL[code])
             data["paths"] = {"home": lang_root(code), "guide": page_path(code, PAGES[1], ALL[code])}
+            data["asset"] = assets
             # Sivukohtaiset otsikko- ja kuvaustiedot head-osalle.
             source = data[DOC_SOURCE[page["id"]]]
             data["doc"] = {

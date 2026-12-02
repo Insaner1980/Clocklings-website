@@ -26,7 +26,7 @@
           </div>
           <div class="guide-hero-art" aria-hidden="true">
             <div class="guide-hero-clock" data-clock="live"></div>
-            <img class="guide-hero-companion" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="382" height="627" fetchpriority="high">
+            <img class="guide-hero-companion" data-companion-img src="/assets/img/characters/doll.webp" alt="" width="373" height="720" fetchpriority="high">
           </div>
         </div>
       </header>
@@ -177,10 +177,57 @@
               </li>
             </ul>
             <p class="sheet-note">{{worksheets.note}}</p>
+
+            <form class="sheet-maker" data-sheet-maker novalidate
+              data-sheet="{{worksheets.pdf.sheet}}" data-name="{{worksheets.pdf.name}}"
+              data-read-title="{{worksheets.pdf.readTitle}}" data-read-instr="{{worksheets.pdf.readInstr}}"
+              data-draw-title="{{worksheets.pdf.drawTitle}}" data-draw-instr="{{worksheets.pdf.drawInstr}}"
+              data-key-title="{{worksheets.pdf.keyTitle}}" data-footer="{{worksheets.pdf.footer}}"
+              data-custom="{{worksheets.maker.custom}}" data-slot="{{worksheets.maker.slot}}"
+              data-invalid="{{worksheets.maker.invalid}}" data-empty="{{worksheets.maker.empty}}"
+              data-no-pages="{{worksheets.maker.noPages}}" data-hint="{{worksheets.maker.hint}}">
+              <h3>{{worksheets.maker.title}}</h3>
+              <p class="maker-lead">{{worksheets.maker.lead}}</p>
+
+              <fieldset class="maker-levels" data-maker-level>
+                <legend class="maker-label">{{worksheets.maker.level}}</legend>
+                <label class="maker-chip"><input type="radio" name="maker-level" value="1" checked><span>{{path.whole}}</span></label>
+                <label class="maker-chip"><input type="radio" name="maker-level" value="2"><span>{{path.half}}</span></label>
+                <label class="maker-chip"><input type="radio" name="maker-level" value="3"><span>{{path.quarter}}</span></label>
+                <label class="maker-chip"><input type="radio" name="maker-level" value="4"><span>{{path.five}}</span></label>
+                <label class="maker-chip"><input type="radio" name="maker-level" value="5"><span>{{path.exact}}</span></label>
+              </fieldset>
+              <div class="maker-row">
+                <button type="button" class="btn btn-tonal btn-small" data-maker-random>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {{worksheets.maker.random}}
+                </button>
+              </div>
+
+              <fieldset class="maker-times">
+                <legend class="maker-label">{{worksheets.maker.times}}</legend>
+                <p class="maker-hint" data-maker-hint></p>
+                <ol class="maker-slots" data-maker-slots></ol>
+              </fieldset>
+
+              <fieldset class="maker-pages">
+                <legend class="maker-label">{{worksheets.maker.pages}}</legend>
+                <label class="maker-check"><input type="checkbox" value="read" checked> {{worksheets.pdf.readTitle}}</label>
+                <label class="maker-check"><input type="checkbox" value="draw" checked> {{worksheets.pdf.drawTitle}}</label>
+                <label class="maker-check"><input type="checkbox" value="key" checked> {{worksheets.pdf.keyTitle}}</label>
+              </fieldset>
+
+              <p class="maker-error" data-maker-error role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                {{worksheets.maker.print}}
+              </button>
+              <p class="maker-note">{{worksheets.maker.printNote}}</p>
+            </form>
           </section>
 
           <section class="guide-cta">
-            <img data-companion-img src="/assets/img/characters/doll.webp" alt="" width="382" height="627" loading="lazy">
+            <img data-companion-img src="/assets/img/characters/doll.webp" alt="" width="373" height="720" loading="lazy">
             <div>
               <h2>{{guide.cta.title}}</h2>
               <p>{{guide.cta.text}}</p>
