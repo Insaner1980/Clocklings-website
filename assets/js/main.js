@@ -1353,6 +1353,16 @@
     const hint = $("[data-maker-hint]", form);
     hint.textContent = fill(text.hint, { example: digital(225) });
 
+    function setInvalid(input, invalid) {
+      if (invalid) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", error.id);
+      } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
+    }
+
     const inputs = Array.from({ length: SHEET_SLOTS }, (_, i) => {
       const li = document.createElement("li");
       const input = document.createElement("input");
@@ -1360,9 +1370,14 @@
       input.setAttribute("aria-label", fill(text.slot, { n: i + 1 }));
       input.addEventListener("change", () => {
         const t = parseSheetTime(input.value);
-        if (t === undefined) { input.setAttribute("aria-invalid", "true"); return; }
-        input.removeAttribute("aria-invalid");
-        if (t !== null) input.value = digital(t);
+        setInvalid(input, t === undefined);
+        if (t === undefined) {
+          error.textContent = text.invalid;
+          error.hidden = false;
+        } else {
+          if (t !== null) input.value = digital(t);
+          if (error.textContent === text.invalid && !$("[aria-invalid]", form)) error.hidden = true;
+        }
       });
       li.appendChild(input);
       slotList.appendChild(li);
@@ -1372,7 +1387,7 @@
     function fillRandom() {
       levelTimes(Number(checkedLevel().value)).forEach((t, i) => {
         inputs[i].value = digital(t);
-        inputs[i].removeAttribute("aria-invalid");
+        setInvalid(inputs[i], false);
       });
       error.hidden = true;
     }
@@ -1392,8 +1407,8 @@
       let bad = false;
       inputs.forEach((input) => {
         const t = parseSheetTime(input.value);
-        if (t === undefined) { input.setAttribute("aria-invalid", "true"); bad = true; return; }
-        input.removeAttribute("aria-invalid");
+        setInvalid(input, t === undefined);
+        if (t === undefined) { bad = true; return; }
         if (t !== null) times.push(t);
       });
       const pages = $$("input[type=checkbox]:checked", form).map((c) => c.value);
@@ -1406,6 +1421,7 @@
       }
       const level = edited ? text.custom : checkedLevel().nextElementSibling.textContent.trim();
       buildSheet(text, level, times, pages);
+      window.addEventListener("afterprint", () => $(".ws-print")?.remove(), { once: true });
       window.print();
     });
   }

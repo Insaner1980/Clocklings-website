@@ -2,7 +2,7 @@
 
 Lähteenä on kuvakaappauskansion `web/`-alikansio (esim.
 `clocklings-references/screenshots/samsung-en-2026-12-02/web`), jossa jokainen
-hahmo ja asu on omana 940×940-kuvanaan valkoisella taustalla. Taustaan
+hahmo ja asu on omana 940 x 940 pikselin kuvanaan valkoisella taustalla. Taustaan
 yhteydessä olevat pikselit (myös pehmeä varjo) erotetaan valkoisesta, jolloin
 reunat ja varjo saavat osittaisen läpinäkyvyyden. Hahmon sisäosat säilyvät
 läpinäkymättöminä, myös valkoiset kohdat kuten yksisarvisen turkki.

@@ -278,6 +278,7 @@ a { color: var(--primary); }
   .hero {
     --hero-pad-top: clamp(24px, 5.5vh, 64px);
     --hero-pad-bottom: clamp(20px, 4.5vh, 72px);
+
     padding-block: var(--hero-pad-top) var(--hero-pad-bottom);
   }
   .hero-scene {
@@ -794,10 +795,10 @@ a { color: var(--primary); }
 /* Tulostettava arkki näkyy vain tulostettaessa. */
 .ws-print { display: none; }
 @media print {
-  @page { size: A4; margin: 0; }
-  html, body { background: #fff; }
-  body > :not(.ws-print) { display: none !important; }
-  .ws-print { display: block; color: var(--ink); }
+  @page worksheet { size: A4; margin: 0; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  body:has(> .ws-print) > :not(.ws-print) { display: none !important; }
+  .ws-print { page: worksheet; display: block; background: #fff; color: var(--ink); }
   .ws-page {
     width: 210mm; height: 296mm; padding: 14mm 15mm 10mm; display: flex; flex-direction: column;
     break-after: page; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact;

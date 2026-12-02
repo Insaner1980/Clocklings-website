@@ -172,7 +172,7 @@ def main():
     partials = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "src" / "partials").glob("*.html")}
     # Sisällöstä laskettu versio CSS- ja JS-osoitteisiin: muuttunut tiedosto saa uuden osoitteen,
     # joten selain ei yhdistä uutta HTML:ää vanhaan välimuistissa olevaan tyylitiedostoon.
-    assets = {name: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    assets = {name: hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
               for name, path in (("css", "assets/css/styles.css"), ("js", "assets/js/main.js"))}
     suggest = {}
     for code in langs:
