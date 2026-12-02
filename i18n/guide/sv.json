@@ -117,7 +117,7 @@
       "print": "Skriv ut eller spara som PDF",
       "printNote": "Vill du ha en fil väljer du Spara som PDF i utskriftsfönstret.",
       "custom": "Egna tider",
-      "invalid": "Kontrollera de markerade tiderna. Timmar 1–12 och minuter 0–59.",
+      "invalid": "Kontrollera de markerade tiderna. Timmar 0–23 och minuter 0–59.",
       "empty": "Lägg till minst en tid.",
       "noPages": "Välj minst en sida."
     }

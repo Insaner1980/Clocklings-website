@@ -117,7 +117,7 @@
       "print": "Print or save as PDF",
       "printNote": "To get a file, choose Save as PDF in the print window.",
       "custom": "My own times",
-      "invalid": "Check the highlighted times. Use hours 1 to 12 and minutes 0 to 59.",
+      "invalid": "Check the highlighted times. Use hours 0 to 23 and minutes 0 to 59.",
       "empty": "Add at least one time.",
       "noPages": "Choose at least one page."
     }

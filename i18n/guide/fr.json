@@ -117,7 +117,7 @@
       "print": "Imprimer ou enregistrer en PDF",
       "printNote": "Pour obtenir un fichier, choisissez Enregistrer au format PDF dans la fenêtre d’impression.",
       "custom": "Mes propres heures",
-      "invalid": "Vérifiez les heures signalées. Heures de 1 à 12 et minutes de 0 à 59.",
+      "invalid": "Vérifiez les heures signalées. Heures de 0 à 23 et minutes de 0 à 59.",
       "empty": "Ajoutez au moins une heure.",
       "noPages": "Choisissez au moins une page."
     }

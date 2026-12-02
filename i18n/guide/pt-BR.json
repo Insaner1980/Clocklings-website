@@ -117,7 +117,7 @@
       "print": "Imprimir ou salvar em PDF",
       "printNote": "Para ter um arquivo, escolha Salvar como PDF na janela de impressão.",
       "custom": "Meus horários",
-      "invalid": "Confira os horários destacados. Horas de 1 a 12 e minutos de 0 a 59.",
+      "invalid": "Confira os horários destacados. Horas de 0 a 23 e minutos de 0 a 59.",
       "empty": "Adicione pelo menos um horário.",
       "noPages": "Escolha pelo menos uma página."
     }

@@ -117,7 +117,7 @@
       "print": "Tulosta tai tallenna PDF:ksi",
       "printNote": "Jos haluat tiedoston, valitse tulostusikkunasta Tallenna PDF-muodossa.",
       "custom": "Omat ajat",
-      "invalid": "Tarkista korostetut ajat. Tunnit 1–12 ja minuutit 0–59.",
+      "invalid": "Tarkista korostetut ajat. Tunnit 0–23 ja minuutit 0–59.",
       "empty": "Lisää vähintään yksi aika.",
       "noPages": "Valitse vähintään yksi sivu."
     }

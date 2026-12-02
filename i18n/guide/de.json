@@ -117,7 +117,7 @@
       "print": "Drucken oder als PDF speichern",
       "printNote": "Für eine Datei wählen Sie im Druckfenster „Als PDF speichern“.",
       "custom": "Eigene Uhrzeiten",
-      "invalid": "Bitte prüfen Sie die markierten Uhrzeiten. Stunden 1–12 und Minuten 0–59.",
+      "invalid": "Bitte prüfen Sie die markierten Uhrzeiten. Stunden 0–23 und Minuten 0–59.",
       "empty": "Bitte mindestens eine Uhrzeit eingeben.",
       "noPages": "Bitte mindestens eine Seite wählen."
     }

@@ -117,7 +117,7 @@
       "print": "Imprimir o guardar como PDF",
       "printNote": "Si quieres un archivo, elige Guardar como PDF en la ventana de impresión.",
       "custom": "Mis propias horas",
-      "invalid": "Revisa las horas marcadas. Horas del 1 al 12 y minutos del 0 al 59.",
+      "invalid": "Revisa las horas marcadas. Horas de 0 a 23 y minutos del 0 al 59.",
       "empty": "Añade al menos una hora.",
       "noPages": "Elige al menos una página."
     }

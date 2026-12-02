@@ -1379,22 +1379,23 @@
       return input;
     });
 
+    let generatedLevel;
+    const hasCustomTimes = () => inputs.some((input) => input.value !== input.defaultValue);
     function fillRandom() {
-      levelTimes(Number(checkedLevel().value)).forEach((t, i) => {
-        inputs[i].value = digital(t);
+      generatedLevel = checkedLevel();
+      levelTimes(Number(generatedLevel.value)).forEach((t, i) => {
+        const time = digital(t);
+        inputs[i].defaultValue = time;
+        inputs[i].value = time;
       });
       validate();
     }
     $("[data-maker-random]", form).addEventListener("click", fillRandom);
-    levels.addEventListener("change", fillRandom);
+    levels.addEventListener("change", () => {
+      if (!hasCustomTimes()) fillRandom();
+    });
     $(".maker-pages", form).addEventListener("change", validate);
     fillRandom();
-
-    // Tasoksi merkitään valittu taso, kunnes käyttäjä muuttaa jotain aikaa itse.
-    let edited = false;
-    inputs.forEach((input) => input.addEventListener("input", () => { edited = true; }));
-    levels.addEventListener("change", () => { edited = false; });
-    $("[data-maker-random]", form).addEventListener("click", () => { edited = false; });
 
     function validate() {
       const times = [];
@@ -1421,7 +1422,7 @@
         return;
       }
       showRequired = false;
-      const level = edited ? text.custom : checkedLevel().nextElementSibling.textContent.trim();
+      const level = hasCustomTimes() ? text.custom : generatedLevel.nextElementSibling.textContent.trim();
       buildSheet(text, level, times, pages);
       window.addEventListener("afterprint", () => $(".ws-print")?.remove(), { once: true });
       window.print();
