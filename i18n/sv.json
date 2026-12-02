@@ -307,6 +307,7 @@
         "line": "Susar runt urtavlan och älskar en snabb Minututmaning."
       }
     },
+    "heroTime": "Klockan är: {time}",
     "greetings": {
       "morning": "God morgon!",
       "day": "Hej!",

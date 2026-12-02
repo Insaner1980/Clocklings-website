@@ -307,6 +307,7 @@
         "line": "Zooms around the clock face and loves a speedy Minute Challenge."
       }
     },
+    "heroTime": "The time is: {time}",
     "greetings": {
       "morning": "Good morning!",
       "day": "Hello!",

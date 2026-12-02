@@ -307,6 +307,7 @@
         "line": "Corre em volta do mostrador e adora o Desafio de um minuto."
       }
     },
+    "heroTime": "Horário: {time}",
     "greetings": {
       "morning": "Bom dia!",
       "day": "Olá!",
