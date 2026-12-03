@@ -1166,6 +1166,7 @@
     const setOpen = (open) => {
       header.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", String(open));
+      if (open) $("a[href]", nav).focus();
     };
     const isOpen = () => header.classList.contains("nav-open");
     const lang = $("[data-lang-menu]", header);
