@@ -21,6 +21,7 @@
     "pricing": "Precio",
     "cta": "Consigue la app",
     "language": "Idioma",
+    "menu": "Menú",
     "close": "Cerrar",
     "guide": "Guía"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Aprender la hora es más divertido con un amigo",
     "lead": "Clocklings convierte el reloj de agujas en una aventura divertida. Los niños aprenden paso a paso, practican a leer y a poner la hora, ganan estrellas y visten a su propio compañero.",
+    "leadShort": "Una app para Android en la que los niños aprenden paso a paso a leer el reloj de agujas, con un amigo a su lado.",
     "tryCta": "Prueba una minilección",
     "noteBefore": "Gratis para probar. Versión completa por",
     "noteAfter": "en un solo pago, sin anuncios y sin suscripción.",

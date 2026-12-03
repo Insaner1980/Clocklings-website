@@ -21,6 +21,7 @@
     "pricing": "Preis",
     "cta": "App holen",
     "language": "Sprache",
+    "menu": "Menü",
     "close": "Schließen",
     "guide": "Ratgeber"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Mit einem Freund macht Uhrlesen mehr Spaß",
     "lead": "Clocklings macht die analoge Uhr zu einem verspielten Abenteuer. Kinder lernen Schritt für Schritt, üben das Ablesen und Stellen der Uhr, sammeln Sterne und kleiden ihren ganz eigenen Freund ein.",
+    "leadShort": "Eine Android-App, in der Kinder Schritt für Schritt die analoge Uhr lesen lernen, begleitet von einem Freund.",
     "tryCta": "Mini-Lektion ausprobieren",
     "noteBefore": "Kostenlos ausprobieren. Vollversion für",
     "noteAfter": "einmalig, ohne Werbung und ohne Abo.",

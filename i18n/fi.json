@@ -21,6 +21,7 @@
     "pricing": "Hinta",
     "cta": "Hanki sovellus",
     "language": "Kieli",
+    "menu": "Valikko",
     "close": "Sulje",
     "guide": "Opas"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Kellon oppiminen on kivempaa kaverin kanssa",
     "lead": "Clocklings tekee viisarikellosta leikkisän seikkailun. Lapsi oppii askel kerrallaan, harjoittelee kellon lukemista ja asettamista, kerää tähtiä ja pukee oman kaverinsa.",
+    "leadShort": "Android-sovellus, jossa lapsi oppii viisarikellon askel kerrallaan oman kaverinsa kanssa.",
     "tryCta": "Kokeile minitehtäviä",
     "noteBefore": "Maksuton kokeilla. Koko versio",
     "noteAfter": "kertamaksulla, ilman mainoksia ja tilausta.",

@@ -21,6 +21,7 @@
     "pricing": "Pris",
     "cta": "Skaffa appen",
     "language": "Språk",
+    "menu": "Meny",
     "close": "Stäng",
     "guide": "Guide"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Det är roligare att lära sig klockan med en kompis",
     "lead": "Clocklings gör den analoga klockan till ett lekfullt äventyr. Barnen lär sig steg för steg, övar på att läsa av och ställa klockan, samlar stjärnor och klär upp sin alldeles egna kompis.",
+    "leadShort": "En Android-app där barn lär sig den analoga klockan steg för steg, med en kompis vid sin sida.",
     "tryCta": "Prova en minilektion",
     "noteBefore": "Gratis att prova. Hela versionen för",
     "noteAfter": "en gång, utan reklam och utan prenumeration.",

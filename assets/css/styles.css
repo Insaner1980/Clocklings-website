@@ -60,6 +60,7 @@
   --gutter: 16px;
   --wrap: 1120px;
   --press: 0 5px 0;
+  --shadow-pop: 0 12px 32px rgba(58, 36, 83, .16);
   --header-h: 72px;
 
   --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
@@ -197,18 +198,24 @@ a { color: var(--primary); }
 
 /* Kielivalikko */
 .lang-menu { position: relative; }
-.lang-menu summary {
+.lang-menu summary, .menu-btn {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--tonal);
+  min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tonal);
   font: 600 1rem/1 var(--font-display); color: var(--ink);
 }
 .lang-menu summary::-webkit-details-marker { display: none; }
 .lang-menu summary svg { width: 20px; height: 20px; }
-.lang-menu[open] summary { background: var(--primary-container); }
+.lang-menu[open] summary, .menu-btn[aria-expanded="true"] { background: var(--primary-container); }
+
+/* Hampurilaisvalikko: kapealla näytöllä sama .site-nav avautuu yläpalkin alle paneeliksi. */
+.menu-btn { display: none; width: 44px; padding: 0; justify-content: center; }
+.menu-btn svg { width: 22px; height: 22px; }
+.menu-btn .menu-close, .menu-btn[aria-expanded="true"] .menu-open { display: none; }
+.menu-btn[aria-expanded="true"] .menu-close { display: inline; }
 .lang-list {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 180px;
   list-style: none; margin: 0; padding: 8px; background: var(--surface); border-radius: var(--radius-m);
-  box-shadow: 0 12px 32px rgba(58, 36, 83, .16);
+  box-shadow: var(--shadow-pop);
 }
 .lang-list a {
   display: block; padding: 12px 14px; border-radius: 14px; color: var(--ink); text-decoration: none;
@@ -245,6 +252,8 @@ a { color: var(--primary); }
 .hero-copy { display: flex; flex-direction: column; gap: 22px; align-self: center; padding-bottom: 12%; }
 .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); }
 .lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34ch; }
+/* Mobiilissa näytetään lyhyt ingressi (hero.leadShort), muuten pitkä (hero.lead). */
+.lead-short { display: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 6px; }
 .hero-note { color: var(--ink-soft); font-size: 1rem; }
 .hero-note strong { color: var(--ink); font-weight: 800; }
@@ -592,7 +601,14 @@ a { color: var(--primary); }
 /* ---------- Responsiivisuus ---------- */
 
 @media (max-width: 1000px) {
-  .site-nav { display: none; }
+  .menu-btn { display: flex; }
+  .site-nav {
+    display: none; position: absolute; top: 100%; left: 12px; right: 12px; z-index: 60;
+    flex-direction: column; gap: 2px; padding: 8px; background: var(--surface);
+    border-radius: var(--radius-m); box-shadow: var(--shadow-pop);
+  }
+  .site-header.nav-open .site-nav { display: flex; }
+  .site-nav a { padding: 16px; border-radius: 14px; font-size: 1.2rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .promises { grid-template-columns: repeat(2, 1fr); }
   .tiles { grid-template-columns: repeat(2, 1fr); }
@@ -600,12 +616,30 @@ a { color: var(--primary); }
 }
 
 @media (max-width: 820px) {
-  .hero { padding-top: 40px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-  .hero-copy { padding-bottom: 0; }
-  .hero-scene { width: min(100%, 520px); justify-self: center; }
-  .hill-back { left: 30%; bottom: -120px; height: 260px; }
-  .hill-front { bottom: -190px; height: 300px; }
+  /* Kapealla näytöllä kaveri ja kello tulevat heti otsikon alle, jotta ensimmäisestä
+     näkymästä näkee, mistä on kyse. .hero-copy purkautuu ruudukkoon (display: contents),
+     ja sen lapset järjestetään order-arvoilla. Kukkulat seuraavat näyttämöä, joten
+     maiseman omat kukkulat piilotetaan ja näyttämö piirtää omansa. Maa jatkuu
+     näyttämön alta heron alareunaan, ja teksti on sen päällä. */
+  .hero { padding-top: 32px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero-copy { display: contents; }
+  .hero-copy > * { order: 3; position: relative; z-index: 1; }
+  .hero-copy > :is(h1, .pill) { order: 1; }
+  .hero-scene { order: 2; z-index: 0; width: min(100%, 520px); justify-self: center; margin-bottom: 8px; }
+  .hill { display: none; }
+  .hero-scene::before, .hero-scene::after {
+    content: ""; position: absolute; z-index: -1; height: 200vh;
+    transition: background-color 1.4s ease;
+  }
+  .hero-scene::before {
+    left: 34%; width: 120vw; top: 60%; background: var(--ground-back);
+    border-radius: 50% 50% 0 0 / 110px 110px 0 0;
+  }
+  .hero-scene::after {
+    left: 50%; width: 150vw; translate: -50% 0; top: 78%; background: var(--ground);
+    border-radius: 50% 50% 0 0 / 120px 120px 0 0;
+  }
   .lead { max-width: none; }
   .companion-show { grid-template-columns: 1fr; padding: 24px; gap: 16px; text-align: center; }
   .companion-info { align-items: center; }
@@ -624,6 +658,8 @@ a { color: var(--primary); }
   .lang-banner-row { gap: 10px; }
   .lang-banner p { font-size: .95rem; }
   .wordmark { font-size: 1.6rem; }
+  .lead-long { display: none; }
+  .lead-short { display: block; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .play-button, .hero-actions .btn { justify-content: center; }
   .hero { margin-inline: 0; border-radius: var(--radius-l); }
@@ -942,12 +978,11 @@ a { color: var(--primary); }
 .hill { transition: background-color 1.4s ease, translate .5s ease-out; }
 .hill-back { translate: calc(var(--px, 0) * -5px) 0; }
 .hill-front { translate: calc(var(--px, 0) * -10px) 0; }
-[data-daypart="dawn"] .hill-front { background: #CDEBCB; }
-[data-daypart="dawn"] .hill-back { background: #B5DFB4; }
-[data-daypart="dusk"] .hill-front { background: #BCDDB9; }
-[data-daypart="dusk"] .hill-back { background: #A3C9A6; }
-[data-daypart="night"] .hill-front { background: #2E4A66; }
-[data-daypart="night"] .hill-back { background: #253C58; }
+/* Maan värit vuorokaudenajan mukaan. Muuttujat periytyvät sekä maiseman kukkuloille että
+   mobiilissa näyttämön omille kukkuloille (.hero-scene::before ja ::after). */
+[data-daypart="dawn"] { --ground: #CDEBCB; --ground-back: #B5DFB4; }
+[data-daypart="dusk"] { --ground: #BCDDB9; --ground-back: #A3C9A6; }
+[data-daypart="night"] { --ground: #2E4A66; --ground-back: #253C58; }
 
 /* Yöllä teksti vaalenee tummaa taivasta vasten. */
 .hero-copy h1, .hero-copy .lead, .hero-note, .hero-note strong, .lost-links p { transition: color 1.4s ease; }

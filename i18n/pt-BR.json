@@ -21,6 +21,7 @@
     "pricing": "Preço",
     "cta": "Baixar o app",
     "language": "Idioma",
+    "menu": "Menu",
     "close": "Fechar",
     "guide": "Guia"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Aprender as horas é mais divertido com um amigo",
     "lead": "Clocklings transforma o relógio de ponteiros numa aventura divertida. As crianças aprendem passo a passo, praticam ler e ajustar o relógio, ganham estrelas e vestem o seu próprio amigo.",
+    "leadShort": "Um app para Android em que as crianças aprendem passo a passo a ler o relógio de ponteiros, com um amigo ao lado.",
     "tryCta": "Experimente uma minilição",
     "noteBefore": "Grátis para experimentar. Versão completa por",
     "noteAfter": "em um único pagamento, sem anúncios e sem assinatura.",
