@@ -1175,7 +1175,9 @@
       if (lang) lang.open = false;
     });
     nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("click", (e) => { if (isOpen() && !header.contains(e.target)) setOpen(false); });
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen()) { setOpen(false); btn.focus(); }
     });
