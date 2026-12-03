@@ -21,6 +21,7 @@
     "pricing": "Prix",
     "cta": "Obtenir l’appli",
     "language": "Langue",
+    "menu": "Menu",
     "close": "Fermer",
     "guide": "Guide"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Lire l’heure, c’est plus amusant avec un ami",
     "lead": "Clocklings transforme l’horloge à aiguilles en aventure ludique. Les enfants apprennent pas à pas, s’entraînent à lire et à régler l’horloge, gagnent des étoiles et habillent leur propre compagnon.",
+    "leadShort": "Une application Android où les enfants apprennent pas à pas à lire l’horloge à aiguilles, avec un ami à leurs côtés.",
     "tryCta": "Essayer une mini-leçon",
     "noteBefore": "Gratuit à l’essai. Version complète à",
     "noteAfter": "en une fois, sans publicité ni abonnement.",

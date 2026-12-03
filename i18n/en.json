@@ -21,6 +21,7 @@
     "pricing": "Pricing",
     "cta": "Get the app",
     "language": "Language",
+    "menu": "Menu",
     "close": "Close",
     "guide": "Guide"
   },
@@ -35,6 +36,7 @@
   "hero": {
     "title": "Telling time is more fun with a friend",
     "lead": "Clocklings turns the analog clock into a playful adventure. Kids learn step by step, practise reading and setting the clock, earn stars and dress up their very own companion.",
+    "leadShort": "An Android app where kids learn the analog clock step by step, with a friend by their side.",
     "tryCta": "Try a mini lesson",
     "noteBefore": "Free to try. Full version",
     "noteAfter": "once, with no ads and no subscription.",

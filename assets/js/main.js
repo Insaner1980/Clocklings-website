@@ -1158,6 +1158,28 @@
     const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Hampurilaisvalikko: avaa saman .site-nav-elementin paneeliksi kapealla näytöllä.
+    const btn = $("[data-menu-btn]", header);
+    const nav = $("[data-site-nav]", header);
+    if (!btn || !nav) return;
+    const setOpen = (open) => {
+      header.classList.toggle("nav-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    const isOpen = () => header.classList.contains("nav-open");
+    const lang = $("[data-lang-menu]", header);
+    btn.addEventListener("click", () => {
+      setOpen(!isOpen());
+      if (lang) lang.open = false;
+    });
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (isOpen() && !header.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) { setOpen(false); btn.focus(); }
+    });
+    lang?.addEventListener("toggle", (e) => { if (e.target.open) setOpen(false); });
+    matchMedia("(min-width: 1001px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
   }
 
   function initReveal() {
